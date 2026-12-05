@@ -1,7 +1,7 @@
 library;
 
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 part 'adaptive_sizer_config.dart';
 part 'adaptive_sizer_extension.dart';

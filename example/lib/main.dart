@@ -1,5 +1,5 @@
 import 'package:adaptive_sizer/adaptive_sizer.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,9 +16,9 @@ class MyApp extends StatelessWidget {
       maxScale: 1.5,
       respectTextScaler: true,
       builder: (context) {
-        return const MaterialApp(
-          debugShowCheckedModeBanner: false,
-          home: DemoPage(),
+        return Directionality(
+          textDirection: TextDirection.ltr,
+          child: const DemoPage(),
         );
       },
     );
@@ -30,14 +30,20 @@ class DemoPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Adaptive Sizer Demo')),
-      body: Center(
+    final deviceLabel = AdaptiveSizerConfig.isMobile
+        ? 'Mobile'
+        : AdaptiveSizerConfig.isTablet
+            ? 'Tablet'
+            : 'Desktop';
+
+    return ColoredBox(
+      color: const Color(0xFFF5F7FA),
+      child: Center(
         child: Container(
           width: 0.8.sw,
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
-            color: Colors.blue.shade50,
+            color: const Color(0xFFE3F2FD),
             borderRadius: BorderRadius.circular(12.r),
           ),
           child: Column(
@@ -45,21 +51,35 @@ class DemoPage extends StatelessWidget {
             children: [
               Text(
                 'Responsive Heading',
-                style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF0D47A1),
+                ),
               ),
               12.verticalSpace,
               Text(
-                'Device: ${AdaptiveSizerConfig.isMobile ? 'Mobile' : AdaptiveSizerConfig.isTablet ? 'Tablet' : 'Desktop'}',
-                style: TextStyle(fontSize: 14.sp),
+                'Device: $deviceLabel',
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  color: const Color(0xFF1E293B),
+                ),
               ),
               16.verticalSpace,
-              SizedBox(
+              Container(
                 width: 180.w,
                 height: 44.h,
-                child: ElevatedButton(
-                  onPressed: () {},
-                  child:
-                      Text('Scaled Button', style: TextStyle(fontSize: 14.sp)),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF1976D2),
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+                child: Text(
+                  'Scaled Box',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    color: const Color(0xFFFFFFFF),
+                  ),
                 ),
               ),
             ],
