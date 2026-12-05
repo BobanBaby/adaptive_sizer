@@ -1,82 +1,97 @@
 # Adaptive Sizer
 
-This package will help you to resize app based on scale ratio of design and device.
+A lightweight Flutter package to scale UI dimensions, fonts, and radii based on the ratio between your reference design size and the current device screen.
 
-# Content
+## Contents
 
-- [Getting Started](#basic-usage)
-- [Basic usage](#take-note)
-- [Take Note](#take-note)
-- [Example](#example)
+- [Getting Started](#getting-started)
+- [Basic Usage](#basic-usage)
+- [Extensions](#extensions)
+- [Scaling Options & Accessibility](#scaling-options--accessibility)
 - [Community Support](#community-support)
 
 ## Getting Started
 
-This project will help you to make app responsive based on a refrence size. you can initialize the project with  refernce size lib will handle the rest of the calculations. just need to append  `number.h` for height, `number.w` for width,`number.r` for radius and `number.sp` for font related size.
+Add `adaptive_sizer` to your `pubspec.yaml`:
 
-##  Basic usage
+```yaml
+dependencies:
+  adaptive_sizer: ^0.1.0
+```
 
-import following
+Import the package:
 
 ```dart
 import 'package:adaptive_sizer/adaptive_sizer.dart';
 ```
 
-## Example
+## Basic Usage
+
+Wrap your app with `AdaptiveSizer` so scaling updates automatically on orientation changes and window resizing:
 
 ```dart
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Demo',
-      home: HomePage(title: 'Demo'),
+    return AdaptiveSizer(
+      designSize: const Size(375, 812),
+      builder: (context) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Demo',
+          home: const HomePage(title: 'Demo'),
+        );
+      },
     );
   }
 }
-
-class HomePage extends StatefulWidget {
-  const HomePage({Key key, this.title}) : super(key: key);
-
-  final String title;
-
-  @override
-  _HomePageState createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  @override
-  Widget build(BuildContext context) {
-    AdaptiveSizerConfig.init(
-      context,
-        designWidth: 375,
-        designHeight: 800,
-       );
-    return Scaffold();
-  }
-}
 ```
-To set font size to stay same even if system font size is different
+
+Alternatively, you can initialize manually inside a `build` method:
 
 ```dart
- MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          primarySwatch: Colors.blue,
-        ),
-        builder: (context, widget) {
-          return MediaQuery(
-            data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
-            child: widget,
-          );
-        },
-        home: HomePage(title: 'Demo'),
-      ),
+AdaptiveSizerConfig.init(
+  context,
+  designWidth: 375,
+  designHeight: 812,
+);
+```
+
+## Extensions
+
+| Extension | Description | Example |
+| :--- | :--- | :--- |
+| `.w` | Width scaled by `designWidth` | `100.w` |
+| `.h` | Height scaled by `designHeight` | `50.h` |
+| `.sp` | Font size scaled by `min(scaleRatioWidth, scaleRatioHeight)` | `16.sp` |
+| `.r` | Radius scaled by `min(scaleRatioWidth, scaleRatioHeight)` | `12.r` |
+| `.sw` | Fraction of current screen width | `0.5.sw` |
+| `.sh` | Fraction of current screen height | `0.25.sh` |
+| `.verticalSpace` | `SizedBox(height: n.h)` | `16.verticalSpace` |
+| `.horizontalSpace` | `SizedBox(width: n.w)` | `12.horizontalSpace` |
+
+## Scaling Options & Accessibility
+
+- **Clamp scaling on tablets/desktop**: Pass `minScale` and `maxScale` to `AdaptiveSizer` or `AdaptiveSizerConfig.init(...)` to prevent oversized UI on wide screens.
+- **Respect system font scaling**: Pass `respectTextScaler: true` so `.sp` honors the user's accessibility text scale settings.
+- **Lock system font scaling**: If you want `MediaQuery` text scaling disabled app-wide:
+
+```dart
+MaterialApp(
+  builder: (context, child) {
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
+      child: child ?? const SizedBox.shrink(),
+    );
+  },
+  home: const HomePage(title: 'Demo'),
+);
 ```
 
 ## Community Support
 
-If you have any suggestions or issues, feel free to open an [issue](https://github.com/BobanBaby/adaptive_sizer/issues)
+If you have any suggestions or issues, feel free to open an [issue](https://github.com/BobanBaby/adaptive_sizer/issues).
 
-If you would like to contribute, feel free to create a [PR](https://github.com/BobanBaby/adaptive_sizer/pulls)
+If you would like to contribute, feel free to create a [PR](https://github.com/BobanBaby/adaptive_sizer/pulls).
