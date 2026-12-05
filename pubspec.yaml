@@ -1,6 +1,6 @@
 name: adaptive_sizer
 description: A lightweight Flutter package to scale UI dimensions, fonts, and radii based on a reference design size.
-version: 0.1.0
+version: 0.1.1
 homepage: https://github.com/BobanBaby/adaptive_sizer
 repository: https://github.com/BobanBaby/adaptive_sizer
 

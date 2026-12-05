@@ -16,7 +16,7 @@ Add `adaptive_sizer` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  adaptive_sizer: ^0.1.0
+  adaptive_sizer: ^0.1.1
 ```
 
 Import the package:

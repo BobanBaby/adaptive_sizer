@@ -1,3 +1,8 @@
+## 0.1.1
+
+* Replace `package:flutter/material.dart` with `package:flutter/widgets.dart` for Flutter 3.47+ compatibility and non-Material app support.
+* Upgrade `flutter_lints` to `^6.0.0`.
+
 ## 0.1.0
 
 * Upgrade to Dart 3 (`>=3.0.0 <4.0.0`) and Flutter `>=3.16.0` (`TextScaler` support).
